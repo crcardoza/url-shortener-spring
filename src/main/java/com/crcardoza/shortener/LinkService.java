@@ -4,7 +4,9 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.security.SecureRandom;
 import java.time.Clock;
+import java.time.DateTimeException;
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
@@ -29,9 +31,7 @@ public class LinkService {
         String target = validateUrl(url);
         String requestedAlias = normalizeAlias(alias);
         Instant now = clock.instant();
-        if (expiresAt != null && !expiresAt.isAfter(now)) {
-            throw new LinkException(HttpStatus.BAD_REQUEST, "INVALID_EXPIRATION", "Expiration must be in the future.");
-        }
+        validateExpiration(expiresAt, now);
         for (int attempt = 0; attempt < 8; attempt++) {
             String code = requestedAlias == null ? generateCode() : requestedAlias;
             ShortLink link = new ShortLink(code, target, now, expiresAt, 0);
@@ -78,9 +78,27 @@ public class LinkService {
                     || (uri.getPort() != -1 && (uri.getPort() < 1 || uri.getPort() > 65535))) {
                 throw new URISyntaxException(value, "Unsupported web address");
             }
-            return uri.toASCIIString();
+            String asciiUrl = uri.toASCIIString();
+            if (asciiUrl.length() > 2048) {
+                throw new URISyntaxException(value, "Encoded URL exceeds storage limit");
+            }
+            return asciiUrl;
         } catch (URISyntaxException invalid) {
             throw new LinkException(HttpStatus.BAD_REQUEST, "INVALID_URL", "Use a complete HTTP or HTTPS URL without embedded credentials.");
+        }
+    }
+
+    private void validateExpiration(Instant expiration, Instant now) {
+        if (expiration == null) {
+            return;
+        }
+        if (!expiration.isAfter(now)) {
+            throw new LinkException(HttpStatus.BAD_REQUEST, "INVALID_EXPIRATION", "Expiration must be in the future.");
+        }
+        try {
+            expiration.atOffset(ZoneOffset.UTC);
+        } catch (DateTimeException outsideRange) {
+            throw new LinkException(HttpStatus.BAD_REQUEST, "INVALID_EXPIRATION", "Expiration is outside the supported date range.");
         }
     }
 

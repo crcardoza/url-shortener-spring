@@ -95,9 +95,11 @@ class LinkApiTest {
             assertEquals(400, post(Map.of("url", target)).statusCode(), target);
         }
         assertEquals(400, post(Map.of("url", "https://example.com/" + "a".repeat(2048))).statusCode());
+        assertEquals(400, post(Map.of("url", "https://example.com/" + "é".repeat(1000))).statusCode());
         assertEquals(400, post(Map.of("url", "https://example.com", "alias", "a/b")).statusCode());
         assertEquals(400, post(Map.of("url", "https://example.com", "expiresAt", "2026-12-14T12:00:00Z")).statusCode());
         assertEquals(400, post(Map.of("url", "https://example.com", "expiresAt", "yesterday")).statusCode());
+        assertEquals(400, post(Map.of("url", "https://example.com", "expiresAt", "+1000000000-12-31T23:59:59.999999999Z")).statusCode());
         assertEquals(400, rawPost("{broken").statusCode());
         assertEquals(400, rawPost("{}").statusCode());
     }

@@ -28,7 +28,7 @@ mvn spring-boot:run
 
 Open **http://localhost:8082**. The server binds to `127.0.0.1` by default. Stop it with Ctrl+C.
 
-Build a runnable jar:
+Stop a running instance before rebuilding its jar, especially on Windows, then build a runnable jar:
 
 ```powershell
 mvn package
@@ -58,7 +58,7 @@ An expiration can be supplied as an ISO-8601 timestamp such as `2027-12-31T23:59
 
 Input rules:
 
-- Destination: a complete HTTP/HTTPS URL, maximum 2048 characters, without embedded credentials. The server does not fetch or inspect the destination.
+- Destination: a complete HTTP/HTTPS URL, maximum 2048 characters both before and after ASCII encoding, without embedded credentials. The server does not fetch or inspect the destination.
 - Alias: optional; 3–32 ASCII letters, digits, underscores, or hyphens. Blank means generate a code.
 - `400`: invalid URL, alias, expiration, fields, or JSON.
 - `404`: unknown code.
