@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local workspace for short links, custom aliases, and click statistics.">
+  <title>LinkPocket — a little link, a clear destination</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="LinkPocket home"><span class="brand-mark" aria-hidden="true">↗</span>LinkPocket<span class="brand-dot">.</span></a>
+    <p class="workspace-label">YOUR WORKSPACE</p>
+    <span class="nav-current"><span aria-hidden="true">▦</span> Link library</span>
+    <div class="sidebar-bottom"><span class="local-dot" aria-hidden="true"></span> Local workspace<p>Built with Java & Spring Boot<br>by Carlos Cardoza</p></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><span>WORKSPACE <span class="slash">/</span> LINK LIBRARY</span><span class="demo-label">PORTFOLIO DEMO</span></header>
+    <section class="hero">
+      <div><span class="eyebrow">LESS LENGTH. MORE CLARITY.</span><h1>Good links.<br><span>Small packages.</span></h1><p>Create memorable links, give them a useful lifetime,<br class="desktop-break"> and see where the clicks take you.</p></div>
+      <div class="hero-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="big-arrow">↗</span><span class="small-label">READY TO GO</span></div>
+    </section>
+
+    <section class="metrics" aria-label="Link statistics">
+      <article><span class="metric-label">SAVED LINKS</span><strong id="total-links">0</strong><span class="metric-note">in your latest 100</span></article>
+      <article><span class="metric-label">TOTAL CLICKS</span><strong id="total-clicks">0</strong><span class="metric-note">across the links shown</span></article>
+      <article><span class="metric-label">ACTIVE LINKS</span><strong id="active-links">0</strong><span class="metric-note">ready for their next click</span></article>
+    </section>
+
+    <section class="create-section" aria-labelledby="create-title">
+      <div class="section-intro"><span class="step">01</span><div><h2 id="create-title">Make room for a shorter link</h2><p>Paste your destination. We’ll take care of the small stuff.</p></div></div>
+      <form id="link-form">
+        <label for="url">Destination URL</label>
+        <input id="url" name="url" type="url" maxlength="2048" placeholder="https://example.com/something-worth-sharing" required autocomplete="url">
+        <div class="form-row"><div><label for="alias">Custom alias <span>(optional)</span></label><div class="alias-field"><span>/s/</span><input id="alias" name="alias" maxlength="32" pattern="[A-Za-z0-9_-]{3,32}" placeholder="my-next-big-idea" autocomplete="off"></div><small>3–32 letters, numbers, hyphens, or underscores.</small></div><div><label for="expires-at">Expiration <span>(optional)</span></label><input id="expires-at" name="expiresAt" type="datetime-local"><small>Your local time. Leave blank for no expiration.</small></div></div>
+        <div class="form-footer"><p>HTTP & HTTPS destinations only.</p><button id="create-button" type="submit">Create short link <span aria-hidden="true">↗</span></button></div>
+      </form>
+      <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-header"><div><span class="eyebrow">A HOME FOR EVERY DESTINATION</span><h2 id="library-title">Your link library</h2></div><button id="refresh-button" class="secondary" type="button">↻ Refresh</button></div>
+      <label class="sr-only" for="search">Search saved links</label><input id="search" class="search" type="search" placeholder="Search by destination or alias…">
+      <div id="link-list" class="link-list" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state"><span aria-hidden="true">↗</span><h3>Your next good link starts here.</h3><p>Create your first short link using the form above.</p></div>
+      <p class="library-footnote">Showing the latest 100 links. Counts update when you refresh.</p>
+    </section>
+    <footer>Small links. Thoughtful details. <span>LOCAL DEMO · NO ACCOUNT REQUIRED</span></footer>
+  </main>
+</body>
+</html>
