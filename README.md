@@ -10,7 +10,7 @@ A complete local portfolio application for creating short links, optional custom
 - Inspect a link or browse the latest 100 links, including click counts and expiration state.
 - Responsive UI with creation, local-time expiration input, filtering, copying, and refresh.
 - Durable H2 file database. Tests use a separate, disposable in-memory database.
-- Eight HTTP integration tests, including 30 concurrent redirects without lost click counts.
+- Eight HTTP integration tests, including 30 concurrent redirects without lost click counts, plus a file-database persistence test.
 
 ## Requirements
 
