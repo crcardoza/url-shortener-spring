@@ -1,8 +1,14 @@
 # LinkPocket · URL Shortener
 
-A complete local portfolio application for creating short links, optional custom aliases and expirations, and atomic click statistics. Built with Java 21, Spring Boot 4.2.0, Spring JDBC, and H2.
+**[Try LinkPocket live ↗](https://links.carlosrcardoza.uk/)** · [View portfolio](https://carlosrcardoza.uk/)
 
-## Features
+Create short links with custom aliases, expiration dates and click counts using Java 21, Spring Boot 4.2.0, Spring JDBC and H2.
+
+Keep the prefilled GitHub URL and select **Create short link**. Open the new link, then return to the library and select **Refresh** to see the click count increase.
+
+The live demo accepts only the listed destinations. Links work in the browser session that created them for up to 30 minutes. The local version below accepts other HTTP and HTTPS destinations.
+
+## Local application features
 
 - Create an eight-character generated code or a custom, case-sensitive alias.
 - Redirect through `GET /s/{code}` using HTTP 302 and `Cache-Control: no-store`.
@@ -87,7 +93,7 @@ Business validation is centralized in the service. JDBC statements use bound par
 
 ## Scope
 
-This is a local, single-workspace portfolio demo with no accounts or authentication. Anyone who can reach the application can create and inspect links. It does not provide public-service abuse controls, moderation, rate limits, account isolation, destination reputation checks, analytics beyond successful redirect counts, or a distributed database deployment. The default loopback binding is intentional.
+The local version runs in a single workspace with no accounts or authentication. Anyone who can reach the application can create and inspect links. It does not provide public-service abuse controls, moderation, rate limits, account isolation, destination reputation checks, analytics beyond successful redirect counts, or a distributed database deployment. The default loopback binding is intentional.
 
 The UI's summary covers the latest 100 listed links, not an all-time aggregate over a larger database. A successful HTTP redirect request is a click; that does not prove that a person loaded the final page. No real user data is included.
 
