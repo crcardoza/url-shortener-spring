@@ -2,6 +2,10 @@
 
 **[Try LinkPocket live ↗](https://links.carlosrcardoza.uk/)** · [View portfolio](https://carlosrcardoza.uk/)
 
+Switch between **Español** and **English** without losing your current form or links.
+
+En la demo, elige **Crear enlace corto** y ábrelo en el mismo navegador. El enlace es temporal y solo funciona dentro de tu sesión.
+
 Create short links with custom aliases, expiration dates and click counts using Java 21, Spring Boot 4.2.0, Spring JDBC and H2.
 
 Keep the prefilled GitHub URL and select **Create short link**. Open the new link, then return to the library and select **Refresh** to see the click count increase.
