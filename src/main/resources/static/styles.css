@@ -12,13 +12,70 @@ button.lang-toggle:focus-visible{outline:3px solid #497dd8;outline-offset:3px}
 select,input:is([type=date],[type=datetime-local],[type=month]){min-height:44px;border-radius:12px;accent-color:var(--control-ink);cursor:pointer}
 select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--control-ink);outline-offset:3px}
 input::-webkit-calendar-picker-indicator{background-color:color-mix(in srgb,var(--control-ink) 12%,white);padding:5px;border-radius:7px;cursor:pointer}
-@supports (appearance:base-select){
- select,select::picker(select){appearance:base-select}
- select{align-items:center;gap:10px}
- select::picker-icon{color:var(--control-ink)}
- select::picker(select){background:white;color:#173041;border:1px solid #c8d5df;border-radius:14px;padding:5px;margin-block:5px;box-shadow:0 12px 30px #0f243629;max-height:min(50dvh,360px)}
- option{min-height:44px;padding:8px 12px;border-radius:9px}
- option:checked{background:color-mix(in srgb,var(--control-ink) 10%,white);color:var(--control-ink);font-weight:650}
- option:is(:hover,:focus-visible){background:var(--control-ink);color:white}
-}
 
+/* Bilingual form controls */
+:root{--cc:#4a42a0;--cc-soft:color-mix(in srgb,var(--cc) 10%,white)}
+.cc-dates input:is([type=date],[type=datetime-local]){
+  min-width:0;min-height:46px;cursor:pointer;accent-color:var(--cc);
+  border:1px solid #829594;border-radius:12px;background-color:white;color:#173041;
+  padding-inline:10px 40px;
+  --stroke:linear-gradient(var(--cc),var(--cc));
+  background-image:var(--stroke),var(--stroke),var(--stroke),var(--stroke),var(--stroke),var(--stroke),var(--stroke);
+  background-size:16px 2px,16px 2px,2px 16px,2px 16px,16px 2px,2px 6px,2px 6px;
+  background-position:right 12px top calc(50% - 6px),right 12px top calc(50% + 8px),right 12px top calc(50% + 1px),right 26px top calc(50% + 1px),right 12px top calc(50% - 1px),right 16px top calc(50% - 7px),right 22px top calc(50% - 7px);
+  background-repeat:no-repeat;
+}
+.cc-dates input::-webkit-calendar-picker-indicator{display:none}
+.cc-dates input:is([type=date],[type=datetime-local]):is(:hover,:focus){border-color:var(--cc);box-shadow:0 0 0 3px var(--cc-soft)}
+dialog.cc-calendar{box-sizing:border-box;width:min(372px,calc(100vw - 20px));max-width:none;max-height:94dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:14px;
+  background:white;color:#1c3042;border:1px solid #d6dfe5;border-radius:20px;box-shadow:0 20px 80px #0d213f36;
+  font:500 15px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left}
+.cc-calendar::backdrop{background:#0e213657;backdrop-filter:blur(3px)}
+.cc-calendar :is(.cc-top,.cc-clock,.cc-bar,.cc-actions){display:flex;align-items:center;gap:6px;justify-content:space-between}
+.cc-calendar .cc-top{padding:0 0 7px 10px;color:var(--cc);border-bottom:1px solid #e0e8ed;font-size:14px}
+.cc-calendar .cc-bar{margin:9px 0;font-size:16px}
+.cc-calendar strong{font-weight:700}
+.cc-bar strong::first-letter{text-transform:uppercase}
+dialog.cc-calendar button{box-sizing:border-box;display:grid;place-items:center;font:inherit;font-weight:600;line-height:1;letter-spacing:normal;min-width:0;width:40px;height:40px;min-height:40px;
+  background:none;color:inherit;border:0;padding:0;margin:0;box-shadow:none;cursor:pointer;border-radius:12px}
+dialog.cc-calendar button:disabled{opacity:.4;cursor:default}
+dialog.cc-calendar :is(.cc-bar,.cc-top) button{font:400 26px/1 system-ui;color:var(--cc);background:var(--cc-soft)}
+.cc-calendar :is(.cc-week,.cc-grid){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));place-items:center;row-gap:2px}
+.cc-calendar .cc-week{font-size:13px;font-weight:650;margin:10px 0 5px;color:#586675}
+dialog.cc-calendar .cc-grid button{border-radius:50%;width:min(40px,100%);aspect-ratio:1;min-height:34px;height:auto}
+dialog.cc-calendar button[aria-current]{box-shadow:inset 0 0 0 1.5px var(--cc);color:var(--cc)}
+dialog.cc-calendar button:enabled:hover{background:var(--cc-soft);color:var(--cc)}
+dialog.cc-calendar .cc-number{flex:none;margin:0;min-width:0;width:76px;height:42px;min-height:42px;padding:0 4px;background:#f8fafb;border:1px solid #80939e;border-radius:10px;color:#172d3b;text-align:center;font:600 16px system-ui}
+dialog.cc-calendar :is(button,input):focus-visible{outline:2px solid var(--cc);outline-offset:1px}
+.cc-calendar .cc-clock,.cc-calendar .cc-actions{border-top:1px solid #e0e8ed;margin-top:10px;padding-top:10px}
+.cc-calendar .cc-clock span{margin-right:auto;font-size:14px}
+.cc-calendar .cc-clock .cc-number{width:59px}
+dialog.cc-calendar .cc-actions button{color:var(--cc);width:auto;min-height:44px;padding:0 12px}
+dialog.cc-calendar button[aria-pressed=true],dialog.cc-calendar .cc-actions button:nth-child(3){color:white;background:var(--cc)}
+@media(max-width:355px){
+ dialog.cc-calendar{padding:9px;font-size:14px}
+ .cc-calendar .cc-bar{font-size:14px}
+ dialog.cc-calendar .cc-actions button{padding:0 9px}
+}
+@media(max-height:480px){dialog.cc-calendar{max-height:96dvh}.cc-calendar .cc-actions{position:sticky;bottom:-14px;background:white;padding-bottom:10px}}
+
+.cc-menus :is(select:not([multiple]),input[role=combobox]){
+  appearance:none;min-width:0;max-width:100%;min-height:46px;border-radius:12px;cursor:pointer;
+  border:1px solid #81949e;background-color:white;color:#183143;padding:10px 39px 10px 13px;
+  font:550 15px/1.4 system-ui,sans-serif;
+  background-image:linear-gradient(45deg,transparent 49%,var(--cc) 50% 68%,transparent 69%),linear-gradient(-45deg,transparent 49%,var(--cc) 50% 68%,transparent 69%);
+  background-size:7px 8px;background-position:right 19px center,right 13px center;background-repeat:no-repeat
+}
+.cc-menus input[role=combobox]{cursor:text;font-weight:400}
+.cc-menus :is(select,input[role=combobox]):is([aria-expanded=true],:hover,:focus-visible){border-color:var(--cc);box-shadow:0 0 0 3px var(--cc-soft)}
+.cc-menus select:disabled{cursor:default;opacity:.6}
+.cc-options[popover]{
+  box-sizing:border-box;position:fixed;inset:auto;margin:0;overflow:auto;overscroll-behavior:contain;
+  background:white;color:#213341;border:1px solid #bac9ce;border-radius:16px;padding:5px;
+  box-shadow:0 14px 42px #1e2d4629,0 3px 8px #1721330c;font:500 15px/1.4 system-ui,sans-serif;
+}
+.cc-options .cc-option{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px;padding:9px 12px;border-radius:10px;cursor:pointer;overflow-wrap:anywhere;text-align:left;box-sizing:border-box}
+.cc-options .cc-option[aria-selected=true]{background:var(--cc-soft);color:var(--cc);font-weight:700}
+.cc-options .cc-option[aria-selected=true]::after{content:"";width:7px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px;flex:none}
+.cc-options .cc-option.cc-active{box-shadow:inset 0 0 0 2px var(--cc)}
+.cc-options .cc-option:hover{background:var(--cc);color:white}
