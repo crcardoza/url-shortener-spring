@@ -2,6 +2,7 @@
 // keeping visitor input, URLs and saved data out of the dictionary.
 (() => {
   const translations = {
+    "Portfolio": "Portafolio",
     "A local workspace for short links, custom aliases, and click statistics.": "Un espacio local para acortar enlaces, elegir alias y consultar clics.",
     "LinkPocket — a little link, a clear destination": "LinkPocket · Enlaces cortos con destino claro",
     "LinkPocket home": "Inicio de LinkPocket",
